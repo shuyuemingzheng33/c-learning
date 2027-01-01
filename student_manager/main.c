@@ -18,6 +18,7 @@ int main(void)
                "3. 按学号查询\n"
                "4. 按学号修改\n"
                "5. 按学号删除\n"
+               "6. 按成绩从高到低排序\n"
                "0. 退出\n"
                "请选择:");
         scanf("%d",&x);
@@ -97,6 +98,22 @@ int main(void)
                 scn--;
                 printf("删除成功\n");
             }
+            break;
+            case 6:
+            if(scn==0)
+            printf("暂无学生\n");
+            for(i=0;i<scn-1;i++)
+            {
+                for(j=i+1;j<scn;j++)
+                if((pa+i)->grade<(pa+j)->grade)
+                {
+                    t=*(pa+i);
+                    *(pa+i)=*(pa+j);
+                    *(pa+j)=t;
+                }
+            }
+            for(i=0;i<scn;i++)
+            printf("%d %s %.2f\n",(pa+i)->id,(pa+i)->name,(pa+i)->grade);
             break;
             case 0:
             printf("已退出");
