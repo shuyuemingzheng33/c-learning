@@ -21,6 +21,11 @@ int main(void)
         switch(x)
         {
             case 1:
+            if(scn>=100)
+            {
+                printf("人数已满\n");
+                break;
+            }
             printf("请输入学号 姓名 成绩:");
             scanf("%d %s %lf",&(pa+scn)->id,(pa+scn)->name,&(pa+scn)->grade);
             scn++;
