@@ -74,7 +74,10 @@ int main(void)
                 if(t.grade>100||t.grade<0)
                 printf("成绩必须在0~100之间\n");
                 else
-                a[i]=t;
+                {
+                    a[i]=t;
+                    printf("修改成功\n");
+                }
             }
             break;
             case 5:
@@ -92,8 +95,7 @@ int main(void)
                 for(j=i+1;j<scn;j++)
                 a[j-1]=a[j];
                 scn--;
-                for(i=0;i<scn;i++)
-                printf("%d %s %.2f\n",(pa+i)->id,(pa+i)->name,(pa+i)->grade);
+                printf("删除成功\n");
             }
             break;
             case 0:
