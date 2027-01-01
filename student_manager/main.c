@@ -47,8 +47,9 @@ int main(void)
             for(i=0;i<scn;i++)
             if((pa+i)->id==search)
             {
-                printf("%s的成绩是:%.2f\n",(pa+i)->name,(pa+i)->grade);
+                printf("%d %s %.2f\n",(pa+i)->id,(pa+i)->name,(pa+i)->grade);
                 f=1;
+                break;
             }
             if(f==0)
             printf("查无此人\n");
