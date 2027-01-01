@@ -7,18 +7,21 @@ struct Student
 };
 int main(void)
 {
-    struct Student a[100];
+    struct Student a[100],t;
     struct Student *pa=a;
-    int i,x,scn=0,search,f;
+    int i,x,scn=0,search,f,j;
     do
     {
         printf("===== 学生成绩管理系统 =====\n"
                "1. 录入学生\n"
                "2. 显示全部\n"
                "3. 按学号查询\n"
+               "4. 按学号修改\n"
+               "5. 按学号删除\n"
                "0. 退出\n"
                "请选择:");
         scanf("%d",&x);
+        f=0;
         switch(x)
         {
             case 1:
@@ -41,7 +44,6 @@ int main(void)
             printf("%d %s %.2f\n",(pa+i)->id,(pa+i)->name,(pa+i)->grade);
             break;
             case 3:
-            f=0;
             printf("请输入要查询成绩学生的学号:");
             scanf("%d",&search);
             for(i=0;i<scn;i++)
@@ -53,6 +55,44 @@ int main(void)
             }
             if(f==0)
             printf("查无此人\n");
+            break;
+            case 4:
+            printf("输入要修改的学号:");
+            scanf("%d",&search);
+            for(i=0;i<scn;i++)
+            if((pa+i)->id==search)
+            {
+                f=1;break;
+            }
+            if(f==0)
+            printf("查无此人\n");
+            else
+            {
+                printf("请输入新姓名 新成绩:");
+                t=a[i];
+                scanf("%s %lf",t.name,&t.grade);
+                if(t.grade>100||t.grade<0)
+                printf("成绩必须在0~100之间\n");
+                else
+                a[i]=t;
+            }
+            break;
+            case 5:
+            printf("输入要删除的学号:");
+            scanf("%d",&search);
+            for(i=0;i<scn;i++)
+            if((pa+i)->id==search)
+            {
+                f=1;break;
+            }
+            if(f==0)
+            printf("查无此人\n");
+            else
+            {
+                for(j=i+1;j<scn;j++)
+                a[j-1]=a[j];
+                scn--;
+            }
             break;
             case 0:
             printf("已退出");
