@@ -92,6 +92,8 @@ int main(void)
                 for(j=i+1;j<scn;j++)
                 a[j-1]=a[j];
                 scn--;
+                for(i=0;i<scn;i++)
+                printf("%d %s %.2f\n",(pa+i)->id,(pa+i)->name,(pa+i)->grade);
             }
             break;
             case 0:
