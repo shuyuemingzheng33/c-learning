@@ -9,7 +9,8 @@ int main(void)
 {
     struct Student a[100],t;
     struct Student *pa=a;
-    int i,x,scn=0,search,f,j;
+    int i,x,scn=0,search,f,j,good,bad;
+    double average,max,min;
     do
     {
         printf("===== 学生成绩管理系统 =====\n"
@@ -19,6 +20,7 @@ int main(void)
                "4. 按学号修改\n"
                "5. 按学号删除\n"
                "6. 按成绩从高到低排序\n"
+               "7. 成绩统计\n"
                "0. 退出\n"
                "请选择:");
         scanf("%d",&x);
@@ -114,6 +116,31 @@ int main(void)
             }
             for(i=0;i<scn;i++)
             printf("%d %s %.2f\n",(pa+i)->id,(pa+i)->name,(pa+i)->grade);
+            break;
+            case 7:
+            if(scn==0)
+            {
+                printf("暂无学生\n");break;
+            }
+            average=0;
+            max=pa->grade;
+            min=pa->grade;
+            good=0;
+            bad=0;
+            for(i=0;i<scn;i++)
+            {
+                if((pa+i)->grade>max)
+                max=(pa+i)->grade;
+                if((pa+i)->grade<min)
+                min=(pa+i)->grade;
+                if((pa+i)->grade>=60)
+                good++;
+                else
+                bad++;
+                average+=(pa+i)->grade;
+            }
+            average=(double)average/scn;
+            printf("平均分: %.2f\n最高分: %.2f\n最低分: %.2f\n及格人数: %d\n不及格人数: %d\n",average,max,min,good,bad);
             break;
             case 0:
             printf("已退出");
