@@ -62,20 +62,7 @@ int main(void)
             statsStudents(pa, scn);
             break;
             case 8:
-            if(scn==0)
-            {
-                printf("暂无学生\n");
-                break;
-            }
-            if((fa=fopen("students.txt","w"))==NULL)
-            {
-                printf("保存失败\n");
-                break;
-            }
-            for(i=0;i<scn;i++)
-            fprintf(fa,"%d %s %.2f\n",(pa+i)->id,(pa+i)->name,(pa+i)->grade);
-            fclose(fa);
-            printf("保存成功\n");
+            saveStudents(pa, scn);
             break;
             case 9:
             if((fa=fopen("students.txt","r"))==NULL)

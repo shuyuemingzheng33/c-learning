@@ -125,3 +125,22 @@ void statsStudents(struct Student *pa, int scn)
     average=(double)average/scn;
     printf("平均分: %.2f\n最高分: %.2f\n最低分: %.2f\n及格人数: %d\n不及格人数: %d\n",average,max,min,good,bad);
 }
+void saveStudents(struct Student *pa, int scn)
+{
+    int i;
+    FILE *fa;
+    if(scn==0)
+    {
+        printf("暂无学生\n");
+        return;
+    }
+    if((fa=fopen("students.txt","w"))==NULL)
+    {
+        printf("保存失败\n");
+        return;
+    }
+    for(i=0;i<scn;i++)
+    fprintf(fa,"%d %s %.2f\n",(pa+i)->id,(pa+i)->name,(pa+i)->grade);
+    fclose(fa);
+    printf("保存成功\n");
+}

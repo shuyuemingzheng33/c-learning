@@ -15,4 +15,5 @@ int deleteStudent(struct Student *pa, int scn, int id);
 void modifyStudent(struct Student *pa, int scn, int search);
 void sortStudents(struct Student *pa, int scn);
 void statsStudents(struct Student *pa, int scn);
+void saveStudents(struct Student *pa, int scn);
 #endif
