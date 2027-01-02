@@ -96,3 +96,32 @@ void sortStudents(struct Student *pa, int scn)
         }
     }
 }
+void statsStudents(struct Student *pa, int scn)
+{
+    int i,good,bad;
+    double average,max,min;
+    if(scn==0)
+    {
+        printf("暂无学生\n");
+        return;
+    }
+    average=0;
+    max=pa->grade;
+    min=pa->grade;
+    good=0;
+    bad=0;
+    for(i=0;i<scn;i++)
+    {
+        if((pa+i)->grade>max)
+        max=(pa+i)->grade;
+        if((pa+i)->grade<min)
+        min=(pa+i)->grade;
+        if((pa+i)->grade>=60)
+        good++;
+        else
+        bad++;
+        average+=(pa+i)->grade;
+    }
+    average=(double)average/scn;
+    printf("平均分: %.2f\n最高分: %.2f\n最低分: %.2f\n及格人数: %d\n不及格人数: %d\n",average,max,min,good,bad);
+}

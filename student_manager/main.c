@@ -5,8 +5,7 @@ int main(void)
 {
     struct Student a[100];
     struct Student *pa=a;
-    int i,x,scn=0,search,good,bad,z;
-    double average,max,min;
+    int i,x,scn=0,search,z;
     FILE *fa;
     do
     {
@@ -60,29 +59,7 @@ int main(void)
             showAll(pa, scn);
             break;
             case 7:
-            if(scn==0)
-            {
-                printf("暂无学生\n");break;
-            }
-            average=0;
-            max=pa->grade;
-            min=pa->grade;
-            good=0;
-            bad=0;
-            for(i=0;i<scn;i++)
-            {
-                if((pa+i)->grade>max)
-                max=(pa+i)->grade;
-                if((pa+i)->grade<min)
-                min=(pa+i)->grade;
-                if((pa+i)->grade>=60)
-                good++;
-                else
-                bad++;
-                average+=(pa+i)->grade;
-            }
-            average=(double)average/scn;
-            printf("平均分: %.2f\n最高分: %.2f\n最低分: %.2f\n及格人数: %d\n不及格人数: %d\n",average,max,min,good,bad);
+            statsStudents(pa, scn);
             break;
             case 8:
             if(scn==0)
