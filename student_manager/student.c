@@ -81,3 +81,18 @@ void modifyStudent(struct Student *pa, int scn, int search)
         }
     }
 }
+void sortStudents(struct Student *pa, int scn)
+{
+    int i,j;
+    struct Student t;
+    for(i=0;i<scn-1;i++)
+    {
+        for(j=i+1;j<scn;j++)
+        if((pa+i)->grade<(pa+j)->grade)
+        {
+            t=*(pa+i);
+            *(pa+i)=*(pa+j);
+            *(pa+j)=t;
+        }
+    }
+}

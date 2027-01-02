@@ -3,9 +3,9 @@
 #include "student.h"
 int main(void)
 {
-    struct Student a[100],t;
+    struct Student a[100];
     struct Student *pa=a;
-    int i,x,scn=0,search,j,good,bad,z;
+    int i,x,scn=0,search,good,bad,z;
     double average,max,min;
     FILE *fa;
     do
@@ -56,18 +56,8 @@ int main(void)
                 printf("暂无学生\n");
                 break;
             }
-            for(i=0;i<scn-1;i++)
-            {
-                for(j=i+1;j<scn;j++)
-                if((pa+i)->grade<(pa+j)->grade)
-                {
-                    t=*(pa+i);
-                    *(pa+i)=*(pa+j);
-                    *(pa+j)=t;
-                }
-            }
-            for(i=0;i<scn;i++)
-            printf("%d %s %.2f\n",(pa+i)->id,(pa+i)->name,(pa+i)->grade);
+            sortStudents(pa, scn);
+            showAll(pa, scn);
             break;
             case 7:
             if(scn==0)
