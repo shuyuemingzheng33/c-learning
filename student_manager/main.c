@@ -1,4 +1,5 @@
 #include<stdio.h>
+#include<stdlib.h>
 struct Student
 {
     int id;
@@ -11,6 +12,7 @@ int main(void)
     struct Student *pa=a;
     int i,x,scn=0,search,f,j,good,bad;
     double average,max,min;
+    FILE *fa;
     do
     {
         printf("===== 学生成绩管理系统 =====\n"
@@ -21,6 +23,8 @@ int main(void)
                "5. 按学号删除\n"
                "6. 按成绩从高到低排序\n"
                "7. 成绩统计\n"
+               "8. 保存到文件\n"
+               "9. 从文件读取\n"
                "0. 退出\n"
                "请选择:");
         scanf("%d",&x);
@@ -141,6 +145,33 @@ int main(void)
             }
             average=(double)average/scn;
             printf("平均分: %.2f\n最高分: %.2f\n最低分: %.2f\n及格人数: %d\n不及格人数: %d\n",average,max,min,good,bad);
+            break;
+            case 8:
+            if(scn==0)
+            {
+                printf("暂无学生\n");
+                break;
+            }
+            if((fa=fopen("students.txt","w"))==NULL)
+            {
+                printf("文件打不开\n");
+                exit(0);
+            }
+            for(i=0;i<scn;i++)
+            fprintf(fa,"%d %s %.2f\n",(pa+i)->id,(pa+i)->name,(pa+i)->grade);
+            fclose(fa);
+            printf("保存成功\n");
+            break;
+            case 9:
+            if((fa=fopen("students.txt","r"))==NULL)
+            {
+                printf("文件打不开\n");
+                exit(0);
+            }
+            for(i=0;i<scn;i++)
+            fscanf(fa,"%d %s %lf",&(pa+i)->id,(pa+i)->name,&(pa+i)->grade);
+            fclose(fa);
+            printf("读取成功\n");
             break;
             case 0:
             printf("已退出");
