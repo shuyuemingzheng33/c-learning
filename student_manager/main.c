@@ -64,16 +64,7 @@ int main(void)
             case 5:
             printf("输入要删除的学号:");
             scanf("%d",&search);
-            i = findById(pa, scn, search);
-            if(i == -1)
-            printf("查无此人\n");
-            else
-            {
-                for(j=i+1;j<scn;j++)
-                a[j-1]=a[j];
-                scn--;
-                printf("删除成功\n");
-            }
+            scn = deleteStudent(pa, scn, search);
             break;
             case 6:
             if(scn==0)

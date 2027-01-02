@@ -1,6 +1,5 @@
 #include "student.h"
 #include <stdio.h>
-
 int findById(struct Student *pa, int scn, int id)
 {
     int i;
@@ -41,5 +40,23 @@ int addStudent(struct Student *pa, int scn)
     {
         *(pa+scn)=t;
         return scn+1;
+    }
+}
+int deleteStudent(struct Student *pa, int scn, int search)
+{
+    int i,j;
+    i = findById(pa, scn, search);
+    if(i == -1)
+    {
+        printf("查无此人\n");
+        return scn;
+    }
+    else
+    {
+        for(j=i+1;j<scn;j++)
+        *(pa+j-1)=*(pa+j);
+        scn--;
+        printf("删除成功\n");
+        return scn;
     }
 }
