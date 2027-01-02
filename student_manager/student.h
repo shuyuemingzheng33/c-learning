@@ -16,4 +16,5 @@ void modifyStudent(struct Student *pa, int scn, int search);
 void sortStudents(struct Student *pa, int scn);
 void statsStudents(struct Student *pa, int scn);
 void saveStudents(struct Student *pa, int scn);
+int loadStudents(struct Student *pa);
 #endif

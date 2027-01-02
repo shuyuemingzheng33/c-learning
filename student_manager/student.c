@@ -144,3 +144,24 @@ void saveStudents(struct Student *pa, int scn)
     fclose(fa);
     printf("保存成功\n");
 }
+int loadStudents(struct Student *pa)
+{
+    int i,scn,z;
+    FILE *fa;
+    if((fa=fopen("students.txt","r"))==NULL)
+    {
+        printf("读取失败\n");
+        return 0;
+    }
+    scn=0;
+    for(i=0;i<100;i++)
+    {
+        if((z=fscanf(fa,"%d %s %lf",&(pa+i)->id,(pa+i)->name,&(pa+i)->grade))==3)
+        scn++;
+        else
+        break;
+    }
+    fclose(fa);
+    printf("读取成功\n");
+    return scn;
+}

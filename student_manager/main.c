@@ -5,8 +5,7 @@ int main(void)
 {
     struct Student a[100];
     struct Student *pa=a;
-    int i,x,scn=0,search,z;
-    FILE *fa;
+    int i,x,scn=0,search;
     do
     {
         printf("===== 学生成绩管理系统 =====\n"
@@ -65,21 +64,7 @@ int main(void)
             saveStudents(pa, scn);
             break;
             case 9:
-            if((fa=fopen("students.txt","r"))==NULL)
-            {
-                printf("读取失败\n");
-                break;
-            }
-            scn=0;
-            for(i=0;i<100;i++)
-            {
-                if((z=fscanf(fa,"%d %s %lf",&(pa+i)->id,(pa+i)->name,&(pa+i)->grade))==3)
-                scn++;
-                else
-                break;
-            }
-            fclose(fa);
-            printf("读取成功\n");
+            scn = loadStudents(pa);
             break;
             case 0:
             printf("已退出");
