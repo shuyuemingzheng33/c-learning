@@ -10,7 +10,7 @@ int main(void)
 {
     struct Student a[100],t;
     struct Student *pa=a;
-    int i,x,scn=0,search,f,j,good,bad;
+    int i,x,scn=0,search,f,j,good,bad,z;
     double average,max,min;
     FILE *fa;
     do
@@ -107,7 +107,10 @@ int main(void)
             break;
             case 6:
             if(scn==0)
-            printf("暂无学生\n");
+            {
+                printf("暂无学生\n");
+                break;
+            }
             for(i=0;i<scn-1;i++)
             {
                 for(j=i+1;j<scn;j++)
@@ -155,7 +158,7 @@ int main(void)
             if((fa=fopen("students.txt","w"))==NULL)
             {
                 printf("文件打不开\n");
-                exit(0);
+                break;
             }
             for(i=0;i<scn;i++)
             fprintf(fa,"%d %s %.2f\n",(pa+i)->id,(pa+i)->name,(pa+i)->grade);
@@ -166,10 +169,14 @@ int main(void)
             if((fa=fopen("students.txt","r"))==NULL)
             {
                 printf("文件打不开\n");
-                exit(0);
+                break;
             }
-            for(i=0;i<scn;i++)
-            fscanf(fa,"%d %s %lf",&(pa+i)->id,(pa+i)->name,&(pa+i)->grade);
+            scn=0;
+            for(i=0;i<100;i++)
+            {
+                if((z=fscanf(fa,"%d %s %lf",&(pa+i)->id,(pa+i)->name,&(pa+i)->grade))==3)
+                scn++;
+            }
             fclose(fa);
             printf("读取成功\n");
             break;
