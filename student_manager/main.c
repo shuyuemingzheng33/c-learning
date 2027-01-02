@@ -157,7 +157,7 @@ int main(void)
             }
             if((fa=fopen("students.txt","w"))==NULL)
             {
-                printf("文件打不开\n");
+                printf("保存失败\n");
                 break;
             }
             for(i=0;i<scn;i++)
@@ -168,7 +168,7 @@ int main(void)
             case 9:
             if((fa=fopen("students.txt","r"))==NULL)
             {
-                printf("文件打不开\n");
+                printf("读取失败\n");
                 break;
             }
             scn=0;
@@ -176,6 +176,8 @@ int main(void)
             {
                 if((z=fscanf(fa,"%d %s %lf",&(pa+i)->id,(pa+i)->name,&(pa+i)->grade))==3)
                 scn++;
+                else
+                break;
             }
             fclose(fa);
             printf("读取成功\n");
