@@ -27,19 +27,7 @@ int main(void)
         switch(x)
         {
             case 1:
-            if(scn>=100)
-            {
-                printf("人数已满\n");
-                break;
-            }
-            printf("请输入学号 姓名 成绩:");
-            scanf("%d %s %lf",&(pa+scn)->id,(pa+scn)->name,&(pa+scn)->grade);
-            scn++;
-            if((pa+scn-1)->grade>100||(pa+scn-1)->grade<0)
-            {
-                printf("成绩必须在0~100之间\n");
-                scn--;
-            }
+            scn = addStudent(pa, scn);
             break;
             case 2:
             showAll(pa, scn);
