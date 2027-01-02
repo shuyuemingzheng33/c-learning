@@ -5,7 +5,7 @@ int main(void)
 {
     struct Student a[100],t;
     struct Student *pa=a;
-    int i,x,scn=0,search,f,j,good,bad,z;
+    int i,x,scn=0,search,j,good,bad,z;
     double average,max,min;
     FILE *fa;
     do
@@ -23,7 +23,6 @@ int main(void)
                "0. 退出\n"
                "请选择:");
         scanf("%d",&x);
-        f=0;
         switch(x)
         {
             case 1:
@@ -44,22 +43,7 @@ int main(void)
             case 4:
             printf("输入要修改的学号:");
             scanf("%d",&search);
-            i = findById(pa, scn, search);
-            if(i == -1)
-            printf("查无此人\n");
-            else
-            {
-                printf("请输入新姓名 新成绩:");
-                t=a[i];
-                scanf("%s %lf",t.name,&t.grade);
-                if(t.grade>100||t.grade<0)
-                printf("成绩必须在0~100之间\n");
-                else
-                {
-                    a[i]=t;
-                    printf("修改成功\n");
-                }
-            }
+            modifyStudent(pa, scn, search);
             break;
             case 5:
             printf("输入要删除的学号:");

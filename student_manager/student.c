@@ -60,3 +60,24 @@ int deleteStudent(struct Student *pa, int scn, int search)
         return scn;
     }
 }
+void modifyStudent(struct Student *pa, int scn, int search)
+{
+    int i;
+    struct Student t;
+    i = findById(pa, scn, search);
+    if(i == -1)
+    printf("查无此人\n");
+    else
+    {
+        printf("请输入新姓名 新成绩:");
+        t=*(pa+i);
+        scanf("%s %lf",t.name,&t.grade);
+        if(t.grade>100||t.grade<0)
+        printf("成绩必须在0~100之间\n");
+        else
+        {
+            *(pa+i)=t;
+            printf("修改成功\n");
+        }
+    }
+}

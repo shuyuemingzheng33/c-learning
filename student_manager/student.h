@@ -12,4 +12,5 @@ int findById(struct Student *pa, int scn, int id);
 void showAll(struct Student *pa, int scn);
 int addStudent(struct Student *pa, int scn);
 int deleteStudent(struct Student *pa, int scn, int id);
+void modifyStudent(struct Student *pa, int scn, int search);
 #endif
