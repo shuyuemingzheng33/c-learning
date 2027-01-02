@@ -1,11 +1,6 @@
 #include<stdio.h>
 #include<stdlib.h>
-struct Student
-{
-    int id;
-    char name[30];
-    double grade;
-};
+#include "student.h"
 int main(void)
 {
     struct Student a[100],t;
@@ -47,31 +42,22 @@ int main(void)
             }
             break;
             case 2:
-            for(i=0;i<scn;i++)
-            printf("%d %s %.2f\n",(pa+i)->id,(pa+i)->name,(pa+i)->grade);
+            showAll(pa, scn);
             break;
             case 3:
             printf("请输入要查询成绩学生的学号:");
             scanf("%d",&search);
-            for(i=0;i<scn;i++)
-            if((pa+i)->id==search)
-            {
-                printf("%d %s %.2f\n",(pa+i)->id,(pa+i)->name,(pa+i)->grade);
-                f=1;
-                break;
-            }
-            if(f==0)
+            i = findById(pa, scn, search);
+            if(i == -1)
             printf("查无此人\n");
+            else
+            printf("%d %s %.2f\n",(pa+i)->id,(pa+i)->name,(pa+i)->grade);
             break;
             case 4:
             printf("输入要修改的学号:");
             scanf("%d",&search);
-            for(i=0;i<scn;i++)
-            if((pa+i)->id==search)
-            {
-                f=1;break;
-            }
-            if(f==0)
+            i = findById(pa, scn, search);
+            if(i == -1)
             printf("查无此人\n");
             else
             {
@@ -90,12 +76,8 @@ int main(void)
             case 5:
             printf("输入要删除的学号:");
             scanf("%d",&search);
-            for(i=0;i<scn;i++)
-            if((pa+i)->id==search)
-            {
-                f=1;break;
-            }
-            if(f==0)
+            i = findById(pa, scn, search);
+            if(i == -1)
             printf("查无此人\n");
             else
             {
